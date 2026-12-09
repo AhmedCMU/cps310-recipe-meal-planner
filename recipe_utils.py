@@ -55,5 +55,23 @@ meal_plan = {}
 assign_recipe_to_day(meal_plan, "Monday", "Chicken Alfredo")
 assign_recipe_to_day(meal_plan, "Tuesday", "Turkey Taco Bowls")
     
-print( meal_plan )
-          
+print( meal_plan)
+
+def generate_grocery_list(meal_plan, recipes):
+    """Generate a grocery list from planned meals."""
+    grocery_list = []
+    for recipe_name in meal_plan.values():
+        for recipe in recipes:
+            if recipe["name"] == recipe_name:
+                for ingredient in recipe["ingredients"]:
+                    found = False
+
+                    for item in grocery_list:
+                       if item["name"] == ingredient["name"] and item["unit"] == ingredient["unit"]:
+                          item["quantity"] += ingredient["quantity"]
+                          found = True
+                          break
+
+                    if not found:
+                      grocery_list.append(ingredient.copy())
+    return grocery_list 

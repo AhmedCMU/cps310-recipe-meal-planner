@@ -10,6 +10,7 @@ from recipe_utils import (
     search_by_name, 
     search_by_ingredient,
     assign_recipe_to_day, 
+    generate_grocery_list,
     ) 
 
 
@@ -139,3 +140,44 @@ def test_assign_recipe_replaces_existing_recipe():
     assign_recipe_to_day(meal_plan, "Monday", "Turkey Taco Bowls")
 
     assert meal_plan["Monday"] == "Turkey Taco Bowls"
+    
+def test_generate_grocery_list_from_one_recipe():
+    recipes = load_recipes("recipes.json")
+    meal_plan = {"Monday": "Chicken Alfredo"}
+
+    grocery_list = generate_grocery_list(meal_plan, recipes)
+
+    chicken_items = [
+        item for item in grocery_list
+        if item["name"] == "chicken breast"
+    ]
+
+    assert len(chicken_items) == 1
+    assert chicken_items[0]["quantity"] == 1.5
+    assert chicken_items[0]["unit"] == "lb"
+
+def test_generate_grocery_list_combines_matching_ingredients():
+    recipes = load_recipes("recipes.json")
+
+    meal_plan = {
+        "Monday": "Chicken Alfredo",
+        "Tuesday": "Chicken Caesar Wrap",
+    }
+
+    grocery_list = generate_grocery_list(meal_plan, recipes)
+
+    chicken_items = [
+        item for item in grocery_list
+        if item["name"] == "chicken breast"
+    ]
+
+    assert len(chicken_items) == 1
+    assert chicken_items[0]["quantity"] == 2.25
+    assert chicken_items[0]["unit"] == "lb"
+
+def test_generate_grocery_list_returns_empty_list_for_empty_plan():
+    recipes = load_recipes("recipes.json")
+
+    grocery_list = generate_grocery_list({}, recipes)
+
+    assert grocery_list == [] 
