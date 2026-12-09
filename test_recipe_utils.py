@@ -9,7 +9,8 @@ from recipe_utils import (
     load_recipes, 
     search_by_name, 
     search_by_ingredient,
-    )
+    assign_recipe_to_day, 
+    ) 
 
 
 def test_search_by_name_finds_partial_match():
@@ -111,3 +112,30 @@ def test_search_by_ingredient_returns_empty_list_when_no_match():
     results = search_by_ingredient(recipes, "pineapple")
 
     assert results == []
+    
+def test_assign_recipe_to_day():
+    meal_plan = {}
+
+    result = assign_recipe_to_day(
+        meal_plan, "Monday", "Chicken Alfredo"
+    )
+
+    assert result["Monday"] == "Chicken Alfredo"
+    
+def test_assign_recipes_to_multiple_days():
+    meal_plan = {}
+
+    assign_recipe_to_day(meal_plan, "Monday", "Chicken Alfredo")
+    assign_recipe_to_day(meal_plan, "Tuesday", "Turkey Taco Bowls") 
+
+    assert len(meal_plan) == 2
+    assert meal_plan["Monday"] == "Chicken Alfredo"
+    assert meal_plan["Tuesday"] == "Turkey Taco Bowls"
+    
+def test_assign_recipe_replaces_existing_recipe():
+    meal_plan = {}
+
+    assign_recipe_to_day(meal_plan, "Monday", "Chicken Alfredo")
+    assign_recipe_to_day(meal_plan, "Monday", "Turkey Taco Bowls")
+
+    assert meal_plan["Monday"] == "Turkey Taco Bowls"

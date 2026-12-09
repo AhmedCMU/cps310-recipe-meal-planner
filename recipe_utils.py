@@ -43,4 +43,17 @@ def search_by_ingredient(recipes, ingredient_name):
               match.append(recipe)
               break 
     return match
+
+def assign_recipe_to_day(meal_plan, day, recipe_name):
+    """ assign recipe to specific day """
+    meal_plan[day] = recipe_name
+   
+    
+    return meal_plan
+
+meal_plan = {}
+assign_recipe_to_day(meal_plan, "Monday", "Chicken Alfredo")
+assign_recipe_to_day(meal_plan, "Tuesday", "Turkey Taco Bowls")
+    
+print( meal_plan )
           
